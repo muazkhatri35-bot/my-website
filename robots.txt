@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /write
+Sitemap: https://my-website.muazkhatri35.workers.dev/sitemap.xml

@@ -854,12 +854,21 @@ addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-inn
 
 /* routing */
 let current='',postId=null;
+const SVIDS=SV.map(s=>s[0]);
+function pathFor(h){h=String(h).replace(/^#/,'')||'home';if(h==='home')return'/';if(h.startsWith('post-'))return'/post/'+h.slice(5);if(SVIDS.includes(h))return'/services/'+h;return'/'+h}
+function nameFromLocation(){let p=decodeURIComponent(location.pathname).replace(/\/+$/,'')||'/',m;if(p==='/'||p==='/index.html')return'home';if(m=p.match(/^\/post\/(.+)$/))return'post-'+m[1];if(m=p.match(/^\/services\/(.+)$/))return m[1];return p.slice(1)}
+const go=h=>{history.pushState(null,'',pathFor(h));route()};
+function robots(noindex){let m=$('meta[name=robots]');if(!m){m=document.createElement('meta');m.name='robots';document.head.append(m)}m.content=noindex?'noindex':'index,follow'}
+function seoMeta(desc){const c=$('link[rel=canonical]');if(c)c.href=location.origin+location.pathname;const d=$('meta[name=description]');if(d&&desc)d.content=desc.replace(/\s+/g,' ').trim().slice(0,155);const u=$('meta[property="og:url"]');if(u)u.content=location.origin+location.pathname;const ot=$('meta[property="og:title"]');if(ot)ot.content=document.title}
 const PAGE_TITLES={home:'MMK Digital | Digital Marketing Agency for SEO, SEM, Content, Email and Analytics',about:'About Muaz Khatri | MMK Digital',services:'Digital Marketing Services | MMK Digital',insights:'Blog: Digital Marketing Insights | MMK Digital',articles:'Articles: In-depth Digital Marketing Guides | MMK Digital',posts:'Posts: Quick Marketing Tips | MMK Digital',ask:'Ask a Question | MMK Digital',booking:'Book a Service | MMK Digital',contact:'Contact | MMK Digital',write:'Author Studio | MMK Digital'};
-function setTitle(name){const v=$(`[data-view="${name}"]`);document.title=PAGE_TITLES[name]||(v&&v.dataset.svc?v.dataset.svc+' Service | MMK Digital':'MMK Digital')}
+function setTitle(name){const v=$(`[data-view="${name}"]`);document.title=PAGE_TITLES[name]||(v&&v.dataset.svc?v.dataset.svc+' Service | MMK Digital':'MMK Digital');const l=v&&$('.lede',v);seoMeta(l?l.textContent:null)}
 function route(){
-  let h=location.hash.slice(1)||'home',name=h;
+  if(location.hash.length>1&&location.hash!=='#main')history.replaceState(null,'',pathFor(location.hash));
+  let h=nameFromLocation(),name=h;
   if(h.startsWith('post-')){postId=h.slice(5);name='post'}
-  if(!$(`[data-view="${name}"]`))name='home';
+  const known=!!$(`[data-view="${name}"]`)&&name!=='write';
+  if(!known)name='home';
+  robots(!known);
   current=name;
   setTitle(name);
   $$('[data-view]').forEach(v=>v.hidden=v.dataset.view!==name);
@@ -874,7 +883,13 @@ function route(){
   const w=$('#wipe');w.classList.remove('run');void w.offsetWidth;w.classList.add('run');
   scrollTo({top:0,behavior:'instant'});
 }
-addEventListener('hashchange',route);
+addEventListener('hashchange',route);addEventListener('popstate',route);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.classList.contains('skip')||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
+  const h=a.getAttribute('href');let p=null;if(h&&h.length>1&&h[0]==='#')p=pathFor(h);else if(h&&h[0]==='/'&&h[1]!=='/')p=h;
+  if(p){e.preventDefault();history.pushState(null,'',p);route()}});
+/* give every internal link a real, crawlable URL */
+let fixQ=0;const fixLinks=()=>{fixQ=0;$$('a[href^="#"]').forEach(a=>{const h=a.getAttribute('href');if(h.length>1&&!a.classList.contains('skip'))a.setAttribute('href',pathFor(h))})};
+new MutationObserver(()=>{if(!fixQ)fixQ=requestAnimationFrame(fixLinks)}).observe(document.body,{childList:true,subtree:true});fixLinks();
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#nav').classList.toggle('open'));
 
 /* card tilt */
@@ -988,11 +1003,11 @@ function renderPost(){
   if(!p){box.textContent='';shownPost=null;box.append(el('h2',{text:postsState==='loading'?'Loading…':'This post is not available'}),el('div',{class:'row'},el('a',{class:'btn ghost',href:'#insights',text:'Back to insights'})));return}
   const key=p.id+':'+(p.updated||p.ts)+':'+isAdmin;
   if(shownPost!==key){
-    shownPost=key;box.textContent='';document.title=p.title+' | MMK Digital';
+    shownPost=key;box.textContent='';document.title=p.title+' | MMK Digital';seoMeta(excerpt(p.body));
     const bodyBox=el('div');renderBody(bodyBox,p.body);const cover=p.cover?mediaEl('image',p.cover,'original',''):document.createDocumentFragment();
     const h=el('h1',{class:'hl',text:p.title,style:'font-size:clamp(1.5rem,4vw,2.5rem);overflow-wrap:anywhere'});
     const tools=el('div',{class:'row'},el('a',{class:'btn ghost sm',href:'#'+({Blog:'insights',Article:'articles',Post:'posts'}[p.type]||'insights'),text:'← All '+({Blog:'blogs',Article:'articles',Post:'posts'}[p.type]||'posts')}),el('a',{class:'btn sm',href:'#ask',text:'Ask me about this'}));
-    if(isAdmin&&!p.static)tools.append(el('a',{class:'btn ghost sm',href:'#write',text:'Edit',onclick:()=>startEdit(p)}),confirmBtn('Delete post',async()=>{await db.doc('posts/'+p.id).delete();location.hash='insights'}));
+    if(isAdmin&&!p.static)tools.append(el('a',{class:'btn ghost sm',href:'#write',text:'Edit',onclick:()=>startEdit(p)}),confirmBtn('Delete post',async()=>{await db.doc('posts/'+p.id).delete();go('insights')}));
     const rating=el('select',{id:'rStars'},...[5,4,3,2,1].map(n=>el('option',{value:n,text:'★'.repeat(n)+'  '+n+' / 5'})));
     const name=el('input',{id:'rName',maxlength:'80'}),text=el('textarea',{id:'rText',maxlength:'1000'}),out=el('div',{role:'status'}),btn=el('button',{class:'btn',text:'Submit review'});
     const form=el('form',{novalidate:''},el('label',{},'Your name',name),el('label',{},'Rating',rating),el('label',{},'Your review',text),btn,out);
@@ -1162,7 +1177,7 @@ $('#postForm').onsubmit=async e=>{e.preventDefault();const m=$('#pMsg'),title=$(
   const id=editing?editing.id:newId();$('#pSave').disabled=true;m.textContent='Saving…';
   try{await db.doc('posts/'+id).set({type:$('#pType').value,title,body,cover:coverId||'',ts:editing?editing.ts:Date.now(),updated:Date.now()});
     if(!editing)try{localStorage.removeItem(draftKey)}catch(_){}
-    editing=null;$('#postForm').reset();$('#pSave').textContent='Publish';m.textContent='';setCover(null);$('#pPreview').hidden=true;$('#pPrev').textContent='Preview post';count();location.hash='post-'+id}
+    editing=null;$('#postForm').reset();$('#pSave').textContent='Publish';m.textContent='';setCover(null);$('#pPreview').hidden=true;$('#pPrev').textContent='Preview post';count();go('post-'+id)}
   catch(_){m.textContent='The post was not saved. Your text is still here, so try again.'}
   $('#pSave').disabled=false;
 };
