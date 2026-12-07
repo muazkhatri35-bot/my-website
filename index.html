@@ -616,6 +616,21 @@ details.q p{margin:0;padding:0 24px 22px;animation:wordIn .5s both}
 .case ul{margin:6px 0 0;padding-left:18px}.case li{margin-bottom:5px}
 .stack{display:grid;gap:22px;margin-top:28px}
 .you{border-left:2px solid var(--gold);padding:4px 0 4px 20px;margin-top:22px;font-family:var(--fh);font-size:1.5rem;line-height:1.35;color:#fff;font-style:italic;max-width:46ch}
+
+/* channel chooser */
+fieldset.chan{border:0;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));min-width:0}
+.chan legend{padding:0;margin-bottom:8px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);font-weight:500}
+.chan .opt{display:block;position:relative;cursor:pointer;letter-spacing:0;text-transform:none;font-size:inherit;color:inherit}
+.chan input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
+.chan span{display:block;border:1px solid var(--hair);border-radius:12px;padding:14px 16px 14px 44px;background:rgba(4,8,18,.5);position:relative;transition:border-color .25s,box-shadow .25s,background .25s}
+.chan span:before{content:"";position:absolute;left:16px;top:17px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--gold);transition:.25s}
+.chan b{display:block;color:#fff;font-weight:500;font-size:.95rem}
+.chan small{display:block;margin-top:3px;font-size:.78rem;line-height:1.45;color:var(--silver)}
+.chan input:checked+span{border-color:var(--gold2);background:rgba(217,174,90,.12);box-shadow:0 0 28px rgba(217,174,90,.2)}
+.chan input:checked+span:before{background:radial-gradient(circle,var(--gold2) 45%,transparent 50%);box-shadow:0 0 12px var(--gold)}
+.chan input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.lightcard .chan span{background:#fff;border-color:#D5DAF2}.lightcard .chan b{color:#0D1648}.lightcard .chan small{color:#4C578A}
+.lightcard .chan input:checked+span{background:#FFF8E6;border-color:#C99A3E}.lightcard .chan legend{color:#8a5a14}
 </style></head><body>
 <a class="skip" href="#main">Skip to main content</a>
 
@@ -870,6 +885,9 @@ details.q p{margin:0;padding:0 24px 22px;animation:wordIn .5s both}
 <label>Your name<input name="name" id="aName" maxlength="80" required></label>
 <label>Your email or phone<input name="reach" id="aReach" maxlength="120" required></label>
 <label>Your question<textarea name="text" id="aText" maxlength="2000" required></textarea></label>
+<fieldset class="chan"><legend>How should I receive your message?</legend>
+<label class="opt"><input type="radio" name="via" value="email"><span><b>Email</b><small>Delivered straight to Muaz’s inbox. Nothing else to do.</small></span></label>
+<label class="opt"><input type="radio" name="via" value="whatsapp"><span><b>WhatsApp</b><small>Opens WhatsApp with your message ready. Tap Send there. A copy is also emailed so it is never lost.</small></span></label></fieldset>
 <button class="btn">Send my question</button><div class="out" role="status"></div></form></div></div></div>
 <section id="inbox" hidden></section>
 <div class="row"><a class="btn ghost" href="#insights">Back to insights</a></div>
@@ -882,6 +900,9 @@ details.q p{margin:0;padding:0 24px 22px;animation:wordIn .5s both}
 <label>Your name<input name="name" id="bName" maxlength="80" required></label>
 <label>Your email or phone<input name="reach" id="bReach" maxlength="120" required></label>
 <label>About your business and goal<textarea name="text" id="bText" maxlength="2000" required></textarea></label>
+<fieldset class="chan"><legend>How should I receive your message?</legend>
+<label class="opt"><input type="radio" name="via" value="email"><span><b>Email</b><small>Delivered straight to Muaz’s inbox. Nothing else to do.</small></span></label>
+<label class="opt"><input type="radio" name="via" value="whatsapp"><span><b>WhatsApp</b><small>Opens WhatsApp with your message ready. Tap Send there. A copy is also emailed so it is never lost.</small></span></label></fieldset>
 <button class="btn">Request booking</button><div class="out" role="status"></div></form>
 <p class="note">A request is not a confirmed booking until I reply.</p></div>
 </div>
@@ -899,6 +920,9 @@ details.q p{margin:0;padding:0 24px 22px;animation:wordIn .5s both}
 <label>Your name<input name="name" id="cName" maxlength="80" required></label>
 <label>Your email or phone<input name="reach" id="cReach" maxlength="120" required></label>
 <label>Message<textarea name="text" id="cText" maxlength="2000" required></textarea></label>
+<fieldset class="chan"><legend>How should I receive your message?</legend>
+<label class="opt"><input type="radio" name="via" value="email"><span><b>Email</b><small>Delivered straight to Muaz’s inbox. Nothing else to do.</small></span></label>
+<label class="opt"><input type="radio" name="via" value="whatsapp"><span><b>WhatsApp</b><small>Opens WhatsApp with your message ready. Tap Send there. A copy is also emailed so it is never lost.</small></span></label></fieldset>
 <button class="btn go-arrow">Send message</button><div class="out" role="status"></div></form></section></div>
 <section class="sec-head" style="margin-top:68px"><div class="eyebrow">What happens next</div><h2>From your message to a plan</h2>
 <div class="proc" style="text-align:left">
@@ -1226,15 +1250,35 @@ function waLaunch(message,title,url,tab,text,out){
   function close(){T.forEach(clearTimeout);if(!went&&tab)try{tab.close()}catch(_){}ov.remove();finish()}
 }
 
+/* direct delivery: email goes straight to Muaz's inbox; WhatsApp opens the chat and a copy is emailed too */
+const MAIL_TO='muazkhatri35@gmail.com';
+async function sendEmail(d,title,via){
+  try{
+    const body={_subject:'New '+title+' from MMK Digital website',_template:'table',_captcha:'false',_honey:'',form:title,name:d.name.trim(),contact:d.reach.trim(),message:d.text.trim(),chosen_channel:via,page:location.href};
+    if(/^\S+@\S+\.\S+$/.test(d.reach.trim())){body.email=d.reach.trim();body._replyto=d.reach.trim()}
+    const r=await fetch('https://formsubmit.co/ajax/'+MAIL_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));
+    return r.ok&&String(j.success)!=='false';
+  }catch(_){return false}
+}
 $$('.sendForm').forEach(f=>f.onsubmit=async e=>{
-  e.preventDefault();const out=$('.out',f),d=Object.fromEntries(new FormData(f));out.textContent='';
+  e.preventDefault();const out=$('.out',f),d=Object.fromEntries(new FormData(f)),btn=$('button:not([type=button])',f);out.textContent='';
   if(!['name','reach','text'].every(k=>(d[k]||'').trim())){out.append(el('div',{class:'msg',text:'Please fill in your name, your contact detail and your message.'}));return}
+  if(!['whatsapp','email'].includes(d.via)){out.append(el('div',{class:'msg',text:'Please choose how you want to send it: Email or WhatsApp.'}));return}
   const kind=f.dataset.kind,title=kind+(d.service?' - '+d.service:'');
   const message=`${title} (MMK Digital website)\nName: ${d.name.trim()}\nContact: ${d.reach.trim()}\n\n${d.text.trim()}`;
+  if(d.via==='email'){
+    const old=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
+    const ok=await sendEmail(d,title,'email');
+    btn.disabled=false;btn.textContent=old;
+    if(ok){f.reset();out.append(el('div',{class:'msg',role:'status',text:'Sent ✓ Your message has been delivered to Muaz by email. He will reply to the contact detail you gave.'}))}
+    else out.append(sendBox(message,title,'Sorry, automatic sending did not work just now, and your message has not been delivered yet. Please use one of these options to send it to Muaz.'));
+    return;
+  }
   const card=f.closest('.holo');if(card){card.classList.remove('launch');void card.offsetWidth;card.classList.add('launch')}
   /* open the WhatsApp tab now (inside the tap) so the browser allows it; the animation fills it in */
   let tab=null;try{tab=window.open('','_blank')}catch(_){}
-  /* keep a copy in the site inbox too, quietly in the background */
+  sendEmail(d,title,'whatsapp');
   if(db&&uid&&canWrite!==false)saveMine('inbox',newId(),{kind:title,name:d.name.trim(),reach:d.reach.trim(),text:d.text.trim(),ts:Date.now()}).catch(()=>{});
   const url='https://wa.me/918104833268?text='+encodeURIComponent(message);
   f.reset();
