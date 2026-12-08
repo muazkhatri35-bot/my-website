@@ -648,6 +648,52 @@ footer{background:rgba(0,0,0,.9)}
 .strip{background:linear-gradient(100deg,rgba(0,3,14,.8),rgba(8,50,170,.5)) padding-box,conic-gradient(from var(--ang),rgba(255,255,255,.08),rgba(233,184,78,.95),rgba(15,98,230,.95),rgba(255,255,255,.08)) border-box}
 .gb{background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.22),rgba(20,110,255,.34) 45%,rgba(233,184,78,.14) 78%,transparent 84%)}
 .ticker{background:rgba(0,0,0,.55)}
+
+/* ===== MATURE TONE: restrained, editorial, corporate. Removes playful effects. ===== */
+#glass,#cur,#cur2,.gripple,.scene:before{display:none!important}
+#net{opacity:.28}
+body{background:radial-gradient(70% 50% at 100% 0%,rgba(15,98,230,.24),transparent 70%),radial-gradient(60% 45% at 0% 100%,rgba(15,98,230,.12),transparent 70%),#03050a;background-attachment:fixed}
+h1{font-size:clamp(2.4rem,5.4vw,4.1rem);font-weight:600;letter-spacing:-.01em;line-height:1.06}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.ch{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;-webkit-text-fill-color:currentColor;filter:none;text-shadow:none;animation:matIn .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*14ms)}
+.gold .ch{background:none;color:var(--gold);-webkit-text-fill-color:currentColor;font-style:italic;font-weight:600;animation:matIn .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*14ms)}
+@keyframes matIn{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+h2.in{animation-duration:.8s}
+.hl:after{animation:none;background:var(--gold);width:64px;height:2px}
+.lede.sp:not(.in) .wd{opacity:1}
+.lede.sp.in .wd{animation:none}
+.lede.sp.in{animation:rise .8s both}
+.eyebrow.in{animation:rise .8s both}
+.ticker,.ticker div{transform:none!important;rotate:none!important}
+.ticker{background:transparent;box-shadow:none}
+.ticker span{font-family:var(--f);font-style:normal;font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--silver);font-weight:400}
+.card{background:linear-gradient(180deg,#0a1230,#060b20);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.09);border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.35)}
+.card:before,.card:after,.card.in:before{display:none}
+.card:hover{transform:translateY(-3px);border-color:rgba(233,184,78,.5);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.card .ic{box-shadow:none;border-radius:6px}
+.strip,.book{animation:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:8px;box-shadow:none;background:linear-gradient(100deg,#04103a,#0a3aa8) padding-box,linear-gradient(100deg,rgba(233,184,78,.75),rgba(233,184,78,.2)) border-box}
+.glance,.proc>div,details.q,.case,.side,.sendbox,.mediabar,.holo>div,.values li,.tabs a,.chan span{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.glance,.proc>div,details.q,.case{background:#080e24;border-radius:6px}
+details.q[open]{box-shadow:none}
+.tabs a[aria-current]{box-shadow:none}
+.lightcard{box-shadow:0 20px 50px rgba(0,0,0,.45);border-radius:8px}
+.btn{background:linear-gradient(180deg,#f0c04f,#d6a032);box-shadow:none;border-radius:4px;translate:none!important}
+.btn:after{display:none}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.28);color:#fff}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold2)}
+header{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgba(3,5,10,.92);box-shadow:none}
+.brand img{filter:none}
+.orb img{filter:none}
+.brand span{background:none;-webkit-text-fill-color:currentColor;color:var(--gold2)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 36px;margin:26px 0 0;text-align:left}
+.gloss>div{border-top:1px solid var(--hair);padding:16px 0}
+.gloss dt{font-family:var(--fh);font-size:1.25rem;font-weight:700;color:#fff}
+.gloss dd{margin:4px 0 0}
+.mx .grid{margin-top:22px}
+.mx>.lede+p{margin-top:12px}
+.book .btn,.book .btn:hover{animation:none;box-shadow:none;outline:0;filter:none}
 </style></head><body>
 <a class="skip" href="#main">Skip to main content</a>
 
@@ -710,6 +756,10 @@ footer{background:rgba(0,0,0,.9)}
 <section><div class="eyebrow">Selected work</div><h2>See how I would approach a business like yours</h2>
 <p class="lede">Three illustrative plans for a bakery, an online store and a coaching class. They are examples of my method, not client results.</p>
 <div class="row"><a class="btn go-arrow" href="#work">View the work</a><a class="btn ghost" href="#about">Meet Muaz</a></div></section>
+<section class="mx "><div class="eyebrow">Why MMK Digital</div><h2>What working with me looks like</h2><div class="grid"><div class="card"><h3>Direct access</h3><p>You talk to the person who plans and does the work, not to a chain of account managers.</p></div><div class="card"><h3>Fundamentals first</h3><p>Clear pages, correct tracking and useful content come before tricks. They make every later step cheaper.</p></div><div class="card"><h3>Honest reporting</h3><p>You see what worked and what did not, in plain language, with the numbers that matter to your goal.</p></div><div class="card"><h3>Ethical methods</h3><p>Permission-based email, real reviews, no hidden tactics and no promises nobody can keep.</p></div></div></section>
+<section class="mx "><div class="eyebrow">Who I can help</div><h2>Businesses at different stages</h2><p class="lede">The same fundamentals apply to most businesses. These are the kinds of work I am best placed to support:</p><ul class="chips"><li>Local shops and restaurants</li><li>Fashion and garments</li><li>Education and coaching</li><li>Professional services</li><li>Online stores</li><li>Health and wellness</li><li>Real estate</li><li>New brands and startups</li></ul></section>
+<section class="mx "><div class="eyebrow">A typical first month</div><h2>What the first four weeks can look like</h2><ul class="tl"><li><small>Week 1</small><b>Listen and audit</b>We agree the goal, I review your website, search presence and tracking, and note the quickest wins.</li><li><small>Week 2</small><b>Plan</b>You receive a written plan: priorities, services, responsibilities and the few numbers we will watch.</li><li><small>Weeks 3 to 4</small><b>First improvements and first report</b>Tracking is fixed or set up, the first changes go live, and you get a plain-language report with next steps.</li></ul><p class="note">This is a typical outline. The real plan depends on your business and goal.</p></section>
+<section class="mx "><div class="eyebrow">Keep reading</div><h2>Practical guides on the blog</h2><p class="lede">Short, practical writing on SEO, search ads, email and analytics for small businesses.</p><div class="row"><a class="btn ghost" href="#insights">Read the blog</a><a class="btn ghost" href="#articles">Read articles</a></div></section>
 <section class="sec-head"><div class="eyebrow">Questions</div><h2>Good things to know before we start</h2><div class="faq"><details class="q"><summary>Who is MMK Digital for?</summary><p>Small and growing businesses that want to be found online and understand what their marketing does: local shops, coaching classes, online stores, service providers and new brands.</p></details><details class="q"><summary>Do you guarantee rankings or sales?</summary><p>No, and be careful with anyone who does. Search engines and customers make their own choices. I focus on what can be controlled, such as a clear website, useful content, well-set-up ads and honest tracking, and I show you the numbers.</p></details><details class="q"><summary>Can I start with just one service?</summary><p>Yes. Many businesses begin with one, for example SEO or a small ad test, then add others. The services work best together, because analytics shows what is working and email keeps customers coming back.</p></details><details class="q"><summary>How will I know it is working?</summary><p>We agree on a few simple measures at the start, such as visits, enquiries or sales, and I report on them in plain language, with what changed and what to do next.</p></details><details class="q"><summary>How do we get started?</summary><p>Send me a message or book a service. Tell me about your business and goal, and I will reply with questions and a suggested starting point.</p></details></div></section>
 </div>
 
@@ -741,6 +791,10 @@ footer{background:rgba(0,0,0,.9)}
 <div class="card"><h3>Always improving</h3><p>Platforms change, so I keep learning and testing, then apply what is proven to your business.</p></div></div></section>
 <section><div class="eyebrow">Focus areas</div><h2>What I can help with</h2><ul class="chips"><li>SEO</li><li>Search ads (SEM)</li><li>Content marketing</li><li>Email marketing</li><li>Web analytics</li><li>Reporting in plain language</li></ul>
 <p class="you">“You should understand what is being done for your business, and why.”</p></section>
+<section class="mx "><div class="eyebrow">Perspective</div><h2>What I believe about marketing</h2><p class="lede">Good marketing is mostly good communication: knowing who you want to reach, saying something useful, and making the next step easy.</p><p>Tools and platforms change quickly, but the questions stay the same. Who is this for? What do they need to know before they trust us? Where do they get stuck? I start from those questions and only then choose the channel.</p><p>I also believe in measuring. A campaign you cannot measure cannot be improved, so I set up tracking before spending time or budget on anything else.</p></section>
+<section class="mx "><div class="eyebrow">Approach</div><h2>How I approach each service</h2><div class="tbl"><table><thead><tr><th scope="col">Service</th><th scope="col">My approach</th></tr></thead><tbody><tr><th scope="row">SEO</th><td>Understand what customers search for, make the site clear and fast, and build helpful pages for those searches.</td></tr><tr><th scope="row">SEM</th><td>Start with a small, tightly targeted test, learn from the search terms, then grow only what pays back.</td></tr><tr><th scope="row">Content Marketing</th><td>Answer real customer questions in plain language and publish at a pace you can keep.</td></tr><tr><th scope="row">Email Marketing</th><td>Earn permission first, then send useful messages and measure replies and clicks.</td></tr><tr><th scope="row">Web Analytics</th><td>Track a few meaningful goals and report them simply, so decisions rest on evidence.</td></tr></tbody></table></div></section>
+<section class="mx "><div class="eyebrow">Working style</div><h2>What you can expect</h2><div class="grid"><div class="card"><h3>Communication</h3><p>Clear messages, written summaries after calls and no unexplained jargon.</p></div><div class="card"><h3>Reporting</h3><p>Regular updates on agreed measures, with what changed and what I recommend next.</p></div><div class="card"><h3>Boundaries</h3><p>I will tell you when something is outside my skills or not worth your money.</p></div></div></section>
+
 
 </div>
 
@@ -758,6 +812,9 @@ footer{background:rgba(0,0,0,.9)}
 <div><b>Regular reports</b><p>Plain-language updates on what happened and what to do next.</p></div></div></section>
 <section class="sec-head"><div class="eyebrow">Services FAQ</div><h2>Common questions</h2><div class="faq"><details class="q"><summary>Which service should I start with?</summary><p>If nobody finds you yet, start with SEO or a small SEM test. If you already have visitors but few enquiries, start with Web Analytics and fix the biggest drop-off. If you have customers to keep, start with Email Marketing.</p></details><details class="q"><summary>Do ad costs come on top of your service?</summary><p>Yes. Money spent on ads goes directly to the ad platform, such as Google or Microsoft. My work is planning, setting up, running and reporting.</p></details><details class="q"><summary>How long before I see results?</summary><p>Paid ads can bring visits soon after they are approved. SEO and content usually build over months. I will give you realistic expectations for your situation, never guarantees.</p></details></div></section>
 
+
+<section class="mx "><div class="eyebrow">Choosing</div><h2>Which service fits your situation?</h2><div class="tbl"><table><thead><tr><th scope="col">If this sounds like you</th><th scope="col">Start with</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">Nobody finds my website</th><td>SEO or a small SEM test</td><td>Makes you visible to people who are already searching.</td></tr><tr><th scope="row">I get visitors but few enquiries</th><td>Web Analytics</td><td>Shows where visitors leave so you fix the biggest drop first.</td></tr><tr><th scope="row">I want enquiries quickly</th><td>SEM</td><td>Paid search can start sending visitors soon after approval.</td></tr><tr><th scope="row">I have customers but they do not return</th><td>Email Marketing</td><td>Keeps you in touch with people who already know you.</td></tr><tr><th scope="row">I do not know what to publish</th><td>Content Marketing</td><td>Turns customer questions into useful pages and posts.</td></tr></tbody></table></div></section>
+<section class="mx "><div class="eyebrow">Comparison</div><h2>Services at a glance</h2><div class="tbl"><table><thead><tr><th scope="col">Service</th><th scope="col">Best for</th><th scope="col">Impact usually seen</th><th scope="col">Main measure</th></tr></thead><tbody><tr><th scope="row">SEO</th><td>Long-term visibility</td><td>Over several months</td><td>Search visits and enquiries</td></tr><tr><th scope="row">SEM</th><td>Fast, controlled traffic</td><td>Soon after launch</td><td>Cost per enquiry or sale</td></tr><tr><th scope="row">Content Marketing</th><td>Trust and search growth</td><td>Over several months</td><td>Engagement and enquiries</td></tr><tr><th scope="row">Email Marketing</th><td>Repeat business</td><td>From the first few sends</td><td>Clicks, replies and sales</td></tr><tr><th scope="row">Web Analytics</th><td>Better decisions</td><td>Immediately after setup</td><td>Conversion rate</td></tr></tbody></table></div></section>
 </div>
 
 <div class="view" data-view="content-marketing" data-svc="Content Marketing" hidden>
@@ -772,6 +829,10 @@ footer{background:rgba(0,0,0,.9)}
 <p class="note">Example: a bakery posts a guide on choosing a cake size for a party. A reader planning a birthday finds it, learns something useful and places an order.</p></section>
 <section><h2>What you get</h2><ul class="ticks"><li>A content plan built from your customers’ real questions</li><li>Blog posts, guides and social posts, written and edited for clarity</li><li>A realistic publishing calendar you can keep</li><li>A monthly review of what people read and what led to enquiries</li></ul>
 <div class="eyebrow" style="margin-top:26px">Common tools for this work</div><ul class="chips"><li>Google Search Console</li><li>Google Analytics</li><li>Canva</li><li>Google Docs</li></ul></section>
+<section class="mx "><h2>Who this service is for</h2><p class="lede">Businesses that want to be found through helpful answers rather than ads, and that can keep a regular publishing rhythm.</p></section>
+<section class="mx "><h2>How the work runs</h2><div class="proc"><div><b>Research</b><p>List the questions your customers ask before they buy.</p></div><div><b>Plan</b><p>Choose topics and formats, then set a realistic calendar.</p></div><div><b>Create</b><p>Write, edit and publish clear pieces with calls to action.</p></div><div><b>Review</b><p>Check what was read and what led to enquiries, then adjust.</p></div></div></section>
+<section class="mx "><h2>What we measure</h2><ul class="chips"><li>Page views and time on page</li><li>Enquiries from content</li><li>Search visits to articles</li><li>Email sign-ups</li></ul></section>
+<section class="mx "><h2>Related services</h2><div class="row"><a class="btn ghost" href="#seo">SEO</a><a class="btn ghost" href="#email-marketing">Email Marketing</a></div></section>
 <section><h2>Questions about this service</h2><div class="faq"><details class="q"><summary>How often should I publish?</summary><p>Consistency matters more than volume. For a small business, a few good pieces a month that you can keep up is better than daily posts that stop after a week.</p></details><details class="q"><summary>Do I need a blog?</summary><p>Not always. A blog helps when your customers search for answers. Guides, FAQs and short social posts can work too. We choose based on where your customers look.</p></details><details class="q"><summary>When will content bring results?</summary><p>Often over a few months, depending on the topic and the competition. A useful article can keep bringing visitors long after it is published.</p></details></div></section>
 </div>
 
@@ -785,6 +846,10 @@ footer{background:rgba(0,0,0,.9)}
 <section><h2>Numbers worth watching</h2><div class="tbl"><table><thead><tr><th scope="col">Measure</th><th scope="col">The question it answers</th></tr></thead><tbody><tr><th scope="row">Users and sessions</th><td>How many people come, and how often do they visit?</td></tr><tr><th scope="row">Traffic source</th><td>Did they arrive from search, ads, social media, email or directly?</td></tr><tr><th scope="row">Engagement</th><td>Do visitors spend time with the content and interact with it?</td></tr><tr><th scope="row">Conversion rate</th><td>What share of visits or users completes your goal?</td></tr></tbody></table></div></section>
 <section><h2>What you get</h2><ul class="ticks"><li>Analytics and Search Console set up and connected to your site</li><li>Goals and conversions defined, such as calls, bookings or sales</li><li>A simple dashboard showing the few numbers that matter</li><li>A monthly plain-language report with recommended actions</li></ul>
 <div class="eyebrow" style="margin-top:26px">Common tools for this work</div><ul class="chips"><li>Google Analytics</li><li>Google Search Console</li><li>Google Tag Manager</li><li>Looker Studio</li></ul></section>
+<section class="mx "><h2>Who this service is for</h2><p class="lede">Any business with a website that wants to know where visitors come from and what they do, before spending more on marketing.</p></section>
+<section class="mx "><h2>How the work runs</h2><div class="proc"><div><b>Define</b><p>Agree the goals: calls, bookings, forms or sales.</p></div><div><b>Set up</b><p>Install and test tracking, and connect Search Console.</p></div><div><b>Report</b><p>Build a simple dashboard and a monthly summary.</p></div><div><b>Improve</b><p>Use the findings to choose the next change.</p></div></div></section>
+<section class="mx "><h2>What we measure</h2><ul class="chips"><li>Users and sessions</li><li>Traffic sources</li><li>Engagement</li><li>Conversion rate</li></ul></section>
+<section class="mx "><h2>Related services</h2><div class="row"><a class="btn ghost" href="#seo">SEO</a><a class="btn ghost" href="#sem">SEM</a></div></section>
 <section><h2>Questions about this service</h2><div class="faq"><details class="q"><summary>I already have a website. Is analytics still useful?</summary><p>Yes. Analytics shows how people reach your site and where they leave. Without it, changes are guesses.</p></details><details class="q"><summary>Is tracking visitors allowed?</summary><p>Yes, when done properly. I set up tracking to respect privacy rules and tell visitors what is collected.</p></details><details class="q"><summary>How much data do I need?</summary><p>Even a small site can learn from a few weeks of data. The more visits you have, the clearer the patterns become.</p></details></div></section>
 </div>
 
@@ -800,6 +865,10 @@ footer{background:rgba(0,0,0,.9)}
 <ol class="flow"><li><b>Optimise</b>Improve a page for a topic your customers search.</li><li><b>Observe search</b>Use Search Console to see how often the page appears and gets clicked.</li><li><b>Measure behaviour</b>Use analytics to see engagement and enquiries from organic visitors.</li><li><b>Refine</b>If many people visit but few act, improve the content or the next step, then measure again.</li></ol></section>
 <section><h2>What you get</h2><ul class="ticks"><li>A website and search audit with the biggest wins first</li><li>Keyword research matched to what your customers search</li><li>On-page fixes: titles, descriptions, headings and internal links</li><li>A technical checklist covering speed, mobile and indexing, plus local profile tips</li></ul>
 <div class="eyebrow" style="margin-top:26px">Common tools for this work</div><ul class="chips"><li>Google Search Console</li><li>Google Analytics</li><li>Google Business Profile</li><li>PageSpeed Insights</li></ul></section>
+<section class="mx "><h2>Who this service is for</h2><p class="lede">Businesses whose customers use search to find answers or local suppliers and that can wait a few months for steady growth.</p></section>
+<section class="mx "><h2>How the work runs</h2><div class="proc"><div><b>Audit</b><p>Review content, structure, speed and technical health.</p></div><div><b>Plan</b><p>Match pages to the searches that matter for you.</p></div><div><b>Improve</b><p>Fix titles, descriptions, headings, links and technical issues.</p></div><div><b>Track</b><p>Follow impressions, clicks and enquiries over time.</p></div></div></section>
+<section class="mx "><h2>What we measure</h2><ul class="chips"><li>Search impressions and clicks</li><li>Rankings for key terms (as a guide, not a promise)</li><li>Organic enquiries</li><li>Page speed and mobile usability</li></ul></section>
+<section class="mx "><h2>Related services</h2><div class="row"><a class="btn ghost" href="#content-marketing">Content Marketing</a><a class="btn ghost" href="#web-analytics">Web Analytics</a></div></section>
 <section><h2>Questions about this service</h2><div class="faq"><details class="q"><summary>Can you get me to number one on Google?</summary><p>No honest person can promise a specific position. I improve the things search engines look for and track your progress with real data.</p></details><details class="q"><summary>How long does SEO take?</summary><p>Usually a few months before the trend is clear, and longer in competitive fields. It builds gradually and keeps paying off with upkeep.</p></details><details class="q"><summary>Do I need to change my whole website?</summary><p>Often not. Many gains come from clearer titles, better pages for your main searches and fixing technical problems.</p></details></div></section>
 </div>
 
@@ -810,6 +879,10 @@ footer{background:rgba(0,0,0,.9)}
 <section><h2>SEM and SEO side by side</h2><div class="tbl"><table><thead><tr><th scope="col">Factor</th><th scope="col">SEM (paid)</th><th scope="col">SEO (organic)</th></tr></thead><tbody><tr><th scope="row">Cost</th><td>You pay for ads, often per click</td><td>No click fee; needs time and skill</td></tr><tr><th scope="row">Speed</th><td>Can bring traffic soon after ads are approved</td><td>Usually builds gradually</td></tr><tr><th scope="row">When you stop</th><td>Paid traffic stops</td><td>Visits can continue, with upkeep</td></tr><tr><th scope="row">Useful for</th><td>Launches, offers and testing keywords</td><td>Long-term visibility</td></tr></tbody></table></div></section>
 <section><h2>What you get</h2><ul class="ticks"><li>Account and campaign structure planned around your goal</li><li>Keyword lists and negative keywords to avoid wasted clicks</li><li>Clear ad copy and landing-page advice</li><li>Conversion tracking, budget guidance and monthly optimisation reports</li></ul>
 <div class="eyebrow" style="margin-top:26px">Common tools for this work</div><ul class="chips"><li>Google Ads</li><li>Microsoft Advertising</li><li>Google Analytics</li><li>Google Tag Manager</li></ul></section>
+<section class="mx "><h2>Who this service is for</h2><p class="lede">Businesses with an offer ready now, such as a service, a sale or an admission window, that want controlled and measurable traffic.</p></section>
+<section class="mx "><h2>How the work runs</h2><div class="proc"><div><b>Plan</b><p>Choose goals, locations, keywords and a test budget.</p></div><div><b>Build</b><p>Set up campaigns, ads and conversion tracking.</p></div><div><b>Launch</b><p>Start small and watch the search terms closely.</p></div><div><b>Optimise</b><p>Remove waste, improve ads and decide where to grow.</p></div></div></section>
+<section class="mx "><h2>What we measure</h2><ul class="chips"><li>Click-through rate</li><li>Cost per click</li><li>Cost per enquiry or sale</li><li>Conversion rate of the landing page</li></ul></section>
+<section class="mx "><h2>Related services</h2><div class="row"><a class="btn ghost" href="#web-analytics">Web Analytics</a><a class="btn ghost" href="#seo">SEO</a></div></section>
 <section><h2>Questions about this service</h2><div class="faq"><details class="q"><summary>How much should I spend on ads?</summary><p>It depends on your goal and how competitive your keywords are. We start with a small test budget, learn what works, then decide whether to grow it.</p></details><details class="q"><summary>Will I pay you or Google for the clicks?</summary><p>Ad spend is paid to the platform. My service covers planning, setup, running the campaigns and reporting.</p></details><details class="q"><summary>What if the ads do not work?</summary><p>Early tests are for learning. I check search terms, ads and the landing page, make changes and tell you plainly what the data says.</p></details></div></section>
 </div>
 
@@ -821,6 +894,10 @@ footer{background:rgba(0,0,0,.9)}
 <section><h2>Good practice</h2><ul class="ticks"><li>Build your list with permission. Do not buy email addresses.</li><li>Group subscribers by interest so each message is relevant.</li><li>Write an honest subject line and keep the email easy to read on a phone.</li><li>Include an easy unsubscribe option and follow the privacy and email laws that apply to you.</li><li>Review delivery, clicks, conversions and unsubscribes. Treat open rates with care, because privacy features can distort them.</li></ul></section>
 <section><h2>What you get</h2><ul class="ticks"><li>A sign-up form and a permission-based list-building plan</li><li>A welcome email series that introduces your business</li><li>A monthly newsletter plan with templates</li><li>Segmentation ideas and reports on opens, clicks and replies</li></ul>
 <div class="eyebrow" style="margin-top:26px">Common tools for this work</div><ul class="chips"><li>Mailchimp</li><li>Brevo</li><li>Google Analytics</li><li>Canva</li></ul></section>
+<section class="mx "><h2>Who this service is for</h2><p class="lede">Businesses with customers or interested visitors who agreed to hear from them and want more repeat sales or bookings.</p></section>
+<section class="mx "><h2>How the work runs</h2><div class="proc"><div><b>Collect</b><p>Add clear sign-up forms and explain what people will receive.</p></div><div><b>Welcome</b><p>Send a short, useful first series.</p></div><div><b>Nurture</b><p>Share helpful updates on a steady schedule.</p></div><div><b>Measure</b><p>Review opens, clicks and replies, then improve one thing at a time.</p></div></div></section>
+<section class="mx "><h2>What we measure</h2><ul class="chips"><li>Sign-ups</li><li>Open and click rates</li><li>Replies and enquiries</li><li>Sales from emails</li></ul></section>
+<section class="mx "><h2>Related services</h2><div class="row"><a class="btn ghost" href="#web-analytics">Web Analytics</a><a class="btn ghost" href="#content-marketing">Content Marketing</a></div></section>
 <section><h2>Questions about this service</h2><div class="faq"><details class="q"><summary>Can I use a list of emails I bought?</summary><p>No. Only email people who agreed to hear from you. Bought lists hurt delivery and break the rules in many places.</p></details><details class="q"><summary>How often should I email?</summary><p>Often enough that people remember you, and rarely enough that it stays welcome. For many small businesses that is two to four useful emails a month.</p></details><details class="q"><summary>Will emails end up in spam?</summary><p>Permission, a clear sender name, useful content and an easy unsubscribe all help. I also advise on technical setup so your messages are trusted.</p></details></div></section>
 </div>
 
@@ -840,6 +917,10 @@ footer{background:rgba(0,0,0,.9)}
 <div class="cols"><div><h4>Approach</h4><ul><li>Run search ads for “classes near me” style searches in the right area.</li><li>Shorten the enquiry form and make it easy on small screens.</li><li>Send parents a newsletter with study tips and admission dates.</li><li>Answer common parent questions in short guides.</li></ul></div><div><h4>What I would track</h4><ul><li>Number of enquiries</li><li>Cost per enquiry</li><li>Mobile form completion</li><li>Newsletter replies</li></ul></div></div></article>
 </div></section>
 <section><h2>Want your business to be the next example?</h2><p class="lede">Tell me your goal and I will suggest where to start.</p></section>
+
+<section class="mx "><div class="eyebrow">Reading these plans</div><h2>How to use the examples</h2><p class="lede">Each example follows the same shape: a clear goal, a short list of actions and a few measures. You can use the same structure for your own business, with or without me.</p></section>
+<section class="mx "><div class="eyebrow">Framework</div><h2>From goal to measurement</h2><div class="tbl"><table><thead><tr><th scope="col">Goal</th><th scope="col">Measure</th><th scope="col">Where to see it</th></tr></thead><tbody><tr><th scope="row">More local enquiries</th><td>Calls and form submissions</td><td>Analytics goals, phone log</td></tr><tr><th scope="row">More visibility in search</th><td>Impressions and clicks</td><td>Search Console</td></tr><tr><th scope="row">More online sales</th><td>Conversion rate and revenue per visit</td><td>Analytics e-commerce reports</td></tr><tr><th scope="row">Stronger customer relationships</th><td>Email clicks and replies</td><td>Email platform reports</td></tr><tr><th scope="row">Efficient ad spending</th><td>Cost per enquiry or sale</td><td>Ad platform and Analytics</td></tr></tbody></table></div></section>
+<section class="mx "><div class="eyebrow">Checklist</div><h2>Before launching any campaign</h2><ul class="ticks"><li>A single, clear goal written in one sentence</li><li>Tracking installed and tested</li><li>A page that matches what the ad or post promises</li><li>A mobile check of the whole journey</li><li>A date to review the first results</li></ul></section>
 </div>
 
 <!-- BLOG -->
@@ -850,6 +931,8 @@ footer{background:rgba(0,0,0,.9)}
 <p class="note localNote" hidden>You are working outside the published site, so your posts and images are saved in this browser only. Publish the site to share them with readers.</p>
 <section><div class="eyebrow">Topics I cover</div><ul class="chips"><li>SEO</li><li>SEM and ads</li><li>Content marketing</li><li>Email marketing</li><li>Web analytics</li><li>Getting started</li></ul></section>
 <div class="blog-grid"><div data-list="Blog" aria-live="polite"></div></div>
+
+<section class="mx sec-head"><div class="eyebrow">Glossary</div><h2>Digital marketing terms in plain language</h2><dl class="gloss"><div><dt>SEO</dt><dd>Search Engine Optimization: improving a website so it can appear in unpaid search results.</dd></div><div><dt>SEM</dt><dd>Search Engine Marketing: paid search advertising, usually on Google or Bing.</dd></div><div><dt>CTR</dt><dd>Click-through rate: the share of people who saw a link or ad and clicked it.</dd></div><div><dt>CPC</dt><dd>Cost per click: what you pay when someone clicks your ad.</dd></div><div><dt>Conversion</dt><dd>A visitor completing a goal, such as calling, booking, buying or sending a form.</dd></div><div><dt>Conversion rate</dt><dd>Conversions divided by visits, shown as a percentage.</dd></div><div><dt>Bounce / engagement</dt><dd>Whether visitors leave straight away or interact with the page.</dd></div><div><dt>Keyword</dt><dd>A word or phrase people type into a search engine.</dd></div><div><dt>Landing page</dt><dd>The page a visitor arrives on after clicking a result, ad or email link.</dd></div><div><dt>Segmentation</dt><dd>Splitting an email list into groups so messages fit each group.</dd></div></dl></section>
 </div>
 
 <div class="view" data-view="articles" hidden>
@@ -857,6 +940,7 @@ footer{background:rgba(0,0,0,.9)}
 <p class="lede">Longer reads that explain the ideas, strategies and tools behind growing a business online.</p>
 <div class="row"><a class="btn go-arrow" href="#ask">Ask me a question</a></div><nav class="tabs sub" aria-label="Blog sections"><a href="#insights">Blog</a><a href="#articles" aria-current="page">Article</a><a href="#posts">Post</a></nav></div><div class="scene" data-scene="blog" aria-hidden="true"></div></section>
 
+<section class="mx "><div class="eyebrow">About these articles</div><h2>Longer guides, written to be useful</h2><p class="lede">Articles go deeper than blog posts. Each one explains a topic step by step, with practical advice you can apply to your own business.</p><ul class="chips"><li>Step-by-step</li><li>Plain language</li><li>Practical examples</li></ul></section>
 <div class="blog-grid"><div data-list="Article" aria-live="polite"></div></div>
 </div>
 
@@ -865,6 +949,7 @@ footer{background:rgba(0,0,0,.9)}
 <p class="lede">Short, shareable posts with practical tips you can use right away.</p>
 <div class="row"><a class="btn go-arrow" href="#ask">Ask me a question</a></div><nav class="tabs sub" aria-label="Blog sections"><a href="#insights">Blog</a><a href="#articles">Article</a><a href="#posts" aria-current="page">Post</a></nav></div><div class="scene" data-scene="blog" aria-hidden="true"></div></section>
 
+<section class="mx "><div class="eyebrow">About these posts</div><h2>Short tips you can use today</h2><p class="lede">Posts are quick, focused notes. Read one in a minute and try the idea the same day.</p><ul class="chips"><li>Quick wins</li><li>Checklists</li><li>Common mistakes</li></ul></section>
 <div class="blog-grid"><div data-list="Post" aria-live="polite"></div></div>
 </div>
 
@@ -908,6 +993,8 @@ footer{background:rgba(0,0,0,.9)}
 <button class="btn">Send my question</button><div class="out" role="status"></div></form></div></div></div>
 <section id="inbox" hidden></section>
 <div class="row"><a class="btn ghost" href="#insights">Back to insights</a></div>
+
+<section class="mx sec-head"><div class="eyebrow">Common questions</div><h2>Questions I hear often</h2><div class="faq"><details class="q"><summary>How much does digital marketing cost?</summary><p>It depends on the goal and the services. The work I do is separate from any ad spend, which is paid to the ad platform. Tell me your goal and I can suggest a sensible starting point.</p></details><details class="q"><summary>How long until I see results?</summary><p>Paid ads can send visitors soon after launch. SEO and content usually build over months. I will give realistic expectations, never guarantees.</p></details><details class="q"><summary>Do I need a new website first?</summary><p>Often not. Many improvements come from clearer pages, better tracking and fixing a few technical problems.</p></details><details class="q"><summary>Can you help if I am just starting?</summary><p>Yes. A simple foundation of a clear website, tracking and a small first test is a good start for a new business.</p></details></div></section>
 </div>
 
 <div class="view" data-view="booking" hidden>
@@ -922,6 +1009,9 @@ footer{background:rgba(0,0,0,.9)}
 <label class="opt"><input type="radio" name="via" value="whatsapp"><span><b>WhatsApp</b><small>Opens WhatsApp with your message ready. Tap Send there. A copy is also emailed so it is never lost.</small></span></label></fieldset>
 <button class="btn">Request booking</button><div class="out" role="status"></div></form>
 <p class="note">A request is not a confirmed booking until I reply.</p></div>
+
+<section class="mx "><div class="eyebrow">After you book</div><h2>What happens next</h2><div class="proc"><div><b>I confirm</b><p>I read your request and reply with any questions about your goal.</p></div><div><b>We talk</b><p>A short call or chat to agree scope, priorities and timing.</p></div><div><b>You get a plan</b><p>A clear written plan with the steps and measures we will track.</p></div></div></section>
+<section class="mx "><div class="eyebrow">Not sure?</div><h2>Choosing the right service</h2><ul class="ticks"><li>Want to be found in search: SEO</li><li>Want visitors soon: SEM</li><li>Want to understand your numbers: Web Analytics</li><li>Want to stay in touch with customers: Email Marketing</li><li>Want helpful content: Content Marketing</li></ul></section>
 </div>
 
 <!-- CONTACT -->
@@ -947,6 +1037,8 @@ footer{background:rgba(0,0,0,.9)}
 <div><b>I reply</b><p>I ask about your goal, your customers and what you have tried so far.</p></div>
 <div><b>You get a plan</b><p>A simple suggestion for where to start, with the measures we will track.</p></div></div>
 <p class="note" style="margin-top:20px">Helpful to include: your business type, website link (if any), your main goal and any budget range you have in mind.</p></section>
+
+<section class="mx sec-head"><div class="eyebrow">Common questions</div><h2>Before you message me</h2><div class="faq"><details class="q"><summary>What should I include in my message?</summary><p>Your business type, website link if you have one, your main goal and any budget range you have in mind. Short is fine.</p></details><details class="q"><summary>Which channel is best?</summary><p>Email is delivered straight to my inbox. WhatsApp opens a chat with your message ready. Either works, so choose what suits you.</p></details><details class="q"><summary>Do you work with businesses outside my city?</summary><p>Yes. Most of the work is online, so we can plan and review over messages and calls.</p></details></div></section>
 </div>
 </main>
 <footer><div class="wrap bar"><a class="brand" href="#home"><img data-logo alt=""><span>MMK DIGITAL</span></a><span class="tag">Innovate. Create. Elevate.</span><nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#work">Work</a><a href="#insights">Insights</a><a href="#contact">Contact</a></nav><span>© 2026 MMK Digital</span></div></footer>
@@ -988,7 +1080,7 @@ function headline(h){
     });
     h.append(w);
   });
-  if(calm||h._fx)return;
+  return;
   h._fx=1;
   const chars=()=>[...h.querySelectorAll('.ch')];
   let cs=[];
