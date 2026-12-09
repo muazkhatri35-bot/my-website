@@ -723,6 +723,14 @@ details.q p{animation:unfold .55s cubic-bezier(.2,.8,.2,1) both;transform-origin
 .brand:hover img{transform:perspective(500px) rotateY(360deg)}
 .proc>div:before{text-shadow:0 3px 0 rgba(0,0,0,.45)}
 .card .ic{box-shadow:0 5px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+
+/* ===== SCROLL DEPTH: zoom in on arrival, recede on exit, previous page falls back ===== */
+.view>section.depth{will-change:transform,opacity;backface-visibility:hidden}
+.pgone{position:fixed;inset:0;overflow:hidden;z-index:10;pointer-events:none;perspective:1400px}
+.pgone>*{animation:viewOut .65s cubic-bezier(.5,0,.8,.4) forwards!important;transform-origin:50% 100%}
+@keyframes viewOut{to{opacity:0;transform:perspective(1400px) translate3d(0,110px,-420px) rotateX(-10deg) scale(.86)}}
+@keyframes view3d{from{opacity:0;transform:perspective(1600px) translate3d(0,120px,-340px) rotateX(10deg) scale(.92)}to{opacity:1;transform:perspective(1600px) translate3d(0,0,0) rotateX(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.pgone{display:none}.view>section{transform:none!important;opacity:1!important}}
 </style></head><body>
 <a class="skip" href="#main">Skip to main content</a>
 
@@ -1258,6 +1266,13 @@ function seoMeta(desc){const c=$('link[rel=canonical]');if(c)c.href=location.ori
 const PAGE_TITLES={home:'MMK Digital | Digital Marketing Agency for SEO, SEM, Content, Email and Analytics',about:'About Muaz Khatri | MMK Digital',services:'Digital Marketing Services | MMK Digital',insights:'Blog: Digital Marketing Insights | MMK Digital',work:'Work: Illustrative Digital Marketing Plans | MMK Digital',articles:'Articles: In-depth Digital Marketing Guides | MMK Digital',posts:'Posts: Quick Marketing Tips | MMK Digital',ask:'Ask a Question | MMK Digital',booking:'Book a Service | MMK Digital',contact:'Contact | MMK Digital',write:'Author Studio | MMK Digital'};
 function setTitle(name){const v=$(`[data-view="${name}"]`);document.title=PAGE_TITLES[name]||(v&&v.dataset.svc?v.dataset.svc+' Service | MMK Digital':'MMK Digital');const l=v&&$('.lede',v);seoMeta(l?l.textContent:null)}
 function route(){
+  const prevView=current&&$(`[data-view="${current}"]`);
+  if(!calm&&prevView&&!prevView.hidden){
+    const r=prevView.getBoundingClientRect(),g=el('div',{class:'pgone','aria-hidden':'true'}),c=prevView.cloneNode(true);
+    c.removeAttribute('hidden');c.removeAttribute('data-view');c.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+    c.style.cssText=`position:absolute;top:${r.top}px;left:${r.left}px;width:${r.width}px;margin:0;animation:none`;
+    g.append(c);document.body.append(g);setTimeout(()=>g.remove(),700);
+  }
   if(location.hash.length>1&&location.hash!=='#main')history.replaceState(null,'',pathFor(location.hash));
   let h=nameFromLocation(),name=h;
   if(h.startsWith('post-')){postId=h.slice(5);name='post'}
@@ -1275,6 +1290,7 @@ function route(){
   if(h1&&name!=='post')headline(h1);
   ribbons(view);scenes(view);counters(view);
   reveal(view);
+  watchDepth(view);
   const w=$('#wipe');w.classList.remove('run');void w.offsetWidth;w.classList.add('run');
   scrollTo({top:0,behavior:'instant'});
 }
@@ -1347,6 +1363,34 @@ if(!calm&&matchMedia('(pointer:fine)').matches){
     hr=requestAnimationFrame(()=>{hr=0;const root=document.documentElement.style,m=Math.hypot(hx,hy);
       root.setProperty('--sr',`${(-hy).toFixed(3)} ${hx.toFixed(3)} 0 ${(m*22).toFixed(1)}deg`);
       root.setProperty('--hr',`${(-hy).toFixed(3)} ${hx.toFixed(3)} 0 ${(m*6).toFixed(1)}deg`)})},{passive:true});
+}
+/* scroll-driven depth: sections zoom in as they arrive and recede in 3D as they leave */
+let depth=null;
+function watchDepth(view){
+  if(calm)return;
+  if(!depth){
+    const near=new Set(),clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x);let tick=0;
+    const apply=()=>{tick=0;const h=innerHeight,m=innerWidth<700,s0=m?.93:.86;
+      near.forEach(s=>{
+        if(!s.isConnected||s.closest('[hidden]'))return;
+        const r=s.getBoundingClientRect();
+        const pe=ease(clamp(1-(r.top-h*.38)/(h*.62)));      /* 0 = just entering, 1 = settled */
+        const pl=ease(clamp((h*.5-r.bottom)/(h*.5)));        /* 0 = in view, 1 = gone above */
+        const sc=(s0+(1-s0)*pe)*(1-pl*(m?.05:.1));
+        const z=-(1-pe)*(m?120:230)-pl*(m?120:260);
+        const y=(1-pe)*(m?28:64);
+        s.style.transformOrigin=pl>0?'50% 100%':'50% 0%';
+        s.style.transform=`perspective(1400px) translate3d(0,${y.toFixed(1)}px,${z.toFixed(0)}px) rotateX(${(pl*(m?4:9)).toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        s.style.opacity=((.3+.7*pe)*(1-pl*.7)).toFixed(3);
+      })};
+    const sched=()=>{if(!tick)tick=requestAnimationFrame(apply)};
+    const io2=new IntersectionObserver(es=>{es.forEach(e=>{
+      if(e.isIntersecting){near.add(e.target);e.target.classList.add('depth')}
+      else{near.delete(e.target);e.target.classList.remove('depth');e.target.style.transform='';e.target.style.opacity='';e.target.style.transformOrigin=''}});sched()},{rootMargin:'50% 0px 50% 0px'});
+    addEventListener('scroll',sched,{passive:true});addEventListener('resize',sched);
+    depth={io:io2,sched};
+  }
+  $$('.view>section',view).forEach(s=>depth.io.observe(s));
 }
 /* copy */
 async function copy(text,btn){const old=btn.dataset.l||(btn.dataset.l=btn.textContent);try{await navigator.clipboard.writeText(text);btn.textContent='Copied ✓'}catch(_){btn.textContent='Select the text and copy it'}setTimeout(()=>btn.textContent=old,2200)}
