@@ -91,3 +91,41 @@ nav a:after{display:none}
 /* tilted 3D image wall */
 .mz-marquee{perspective:1200px;padding-bottom:40px}
 .mz-tilt{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;transform:rotateX(16deg) rotateZ(-3deg) scale(1.06)}
+
+/* ---------- one theme everywhere: boards, buttons, tabs, forms, icons ---------- */
+:root{--grad:linear-gradient(123deg,#18011F 7%,#B600A8 37%,#7621B0 72%,#BE4C00 100%);--bright:linear-gradient(90deg,#8f3fd6,#e02fc4,#ff7a2a);--gold:#c85ac0;--gold2:#e7b4e2;--blue:#7621B0;--metal:var(--bright);--glow:rgba(182,0,168,.5);--hair:rgba(215,226,234,.18)}
+/* focus board and other panels: see-through, so the 3D background shows */
+.glance,.strip,.book,.side,.proc>div,details.q,.card,.holo>div,.mediabar,.sendbox,#pPreview,.lightcard,.card.post{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012))!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important;border:1px solid var(--hair)!important;box-shadow:none}
+.glance{position:relative;border-radius:32px}
+.glance:before{content:"";position:absolute;left:8%;right:8%;top:0;height:2px;background:var(--bright)}
+.glance>div{border-color:var(--hair);transition:background .3s}
+.glance>div:hover{background:rgba(182,0,168,.12)}
+.glance small,.meta,.tl small,.case h4{background:var(--bright);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+.glance b,.proc b,.gloss dt,details.q summary{font-family:var(--f);font-weight:600}
+.strip,.book{border-radius:32px;animation:none}
+.strip b{color:#D7E2EA}
+.mz-white .card{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-top:1px solid rgba(12,12,12,.15)!important}
+.card:hover{border-color:rgba(224,47,196,.6)!important}
+/* light panels are now dark like the rest */
+.lightcard,.card.post{color:#D7E2EA}
+.lightcard h2,.lightcard label,.lightcard .msg,.lightcard .note,.card.post h3,.card.post,.chan b,.lightcard .chan b,.lightcard .chan legend,.lightcard .chan small{color:#D7E2EA}
+input,select,textarea,.lightcard input,.lightcard textarea,.chan span,.lightcard .chan span,.lightcard .chan input:checked+span{background:#131314;color:#D7E2EA;border-color:var(--hair);border-radius:16px}
+.chan input:checked+span,.lightcard .chan input:checked+span{border-color:#e02fc4;background:rgba(182,0,168,.14)}
+input:focus,select:focus,textarea:focus{border-color:#e02fc4;box-shadow:0 0 0 3px rgba(182,0,168,.28)}
+/* buttons, tabs, chips */
+.btn,.btn.sm,.btn:hover,.book .btn,.book .btn:hover{background:var(--grad);color:#fff;border-radius:999px;box-shadow:0 4px 4px rgba(181,1,167,.25),4px 4px 12px #7721B1 inset}
+.btn:hover{filter:brightness(1.18);transform:translateY(-2px)}
+.btn.ghost,.btn.ghost:hover,.btn.ghost:active,.lightcard .btn.ghost,#menu{background:transparent;color:#D7E2EA;border:2px solid #D7E2EA;outline:0;box-shadow:none}
+.btn.ghost:hover,#menu:hover{background:rgba(215,226,234,.1)}
+.tabs a,.chips li,.values li{background:transparent;border:1px solid var(--hair);color:#D7E2EA;box-shadow:none}
+.tabs a[aria-current],.case .tag,.values li:hover{background:var(--grad);color:#fff;border-color:transparent;box-shadow:none}
+.ic,.cline .ic{background:var(--grad);box-shadow:none}
+.ic svg,.cline .ic svg{stroke:#fff}
+.tl li:before,.flow li:before,.why li:before{background:var(--grad);color:#fff;box-shadow:0 0 14px var(--glow)}
+.flow{border-image:var(--bright) 1}
+#bar{background:var(--bright)}
+.skip{background:var(--grad);color:#fff}
+.ticker{background:transparent}
+.ticker span{font-family:var(--f);font-style:normal;text-transform:uppercase;font-weight:600;color:#D7E2EA}
+footer{background:#0C0C0C}
+.brand span{color:#D7E2EA}
