@@ -164,3 +164,6 @@ body,body *,body *::before,body *::after,::placeholder{color:#fff!important;-web
 #mzWarp canvas{position:absolute;inset:0;width:100%;height:100%}
 #mzWarp img{position:absolute;left:50%;top:50%;width:150px;margin:-44px 0 0 -75px}
 [data-view=about] .split{grid-template-columns:1fr}
+/* illustration carries its own light */
+.mz-me:before{display:none}
+.mz-me img{filter:none}
