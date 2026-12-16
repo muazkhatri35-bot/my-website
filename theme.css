@@ -142,3 +142,25 @@ body,body *,body *::before,body *::after,::placeholder{color:#fff!important;-web
 .mz-white h2,.mz-white h2 .ch{color:#fff!important;-webkit-text-fill-color:#fff!important}
 .mz-white .card{border-top:1px solid var(--hair)!important}
 .mz-white .card p{opacity:1}
+
+/* ---------- About: no animation, photo blended into the page ---------- */
+[data-view=about] .in,[data-view=about] h2.in,[data-view=about] .eyebrow.in,[data-view=about] .wd{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;letter-spacing:inherit}
+[data-view=about] .eyebrow.in{letter-spacing:.3em}
+[data-view=about] .scene{display:none!important}
+[data-view=about] .card,[data-view=about] .proc>div{transform:none!important}
+.mz-me{position:relative;margin:0;align-self:end;justify-self:center;width:100%;max-width:470px;isolation:isolate}
+/* soft theme light behind him, fading to nothing */
+.mz-me:before{content:"";position:absolute;inset:-6% -18% 4%;z-index:-1;background:radial-gradient(50% 46% at 50% 44%,rgba(182,0,168,.42),rgba(118,33,176,.20) 48%,transparent 74%),radial-gradient(30% 28% at 68% 66%,rgba(190,76,0,.28),transparent 75%)}
+.mz-me img{display:block;width:100%;height:auto;max-height:calc(100svh - 110px);object-fit:contain;object-position:bottom;
+ filter:drop-shadow(-10px 0 26px rgba(143,63,214,.42)) drop-shadow(12px 4px 30px rgba(232,104,28,.22)) saturate(.95) contrast(1.03);}
+@media(max-width:820px){.mz-me{order:-1;width:min(330px,88vw)}.mz-me img{max-height:none}}
+
+/* ---------- page change: replace the old ghost-copy effect with a clean 3D warp ---------- */
+.pgone,#wipe{display:none!important}
+#mzWarp{position:fixed;inset:0;z-index:200;pointer-events:none;display:none;perspective:900px}
+#mzWarp.on{display:block}
+#mzWarp .tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--c),1fr);grid-template-rows:repeat(var(--r),1fr);transform-style:preserve-3d}
+#mzWarp i{display:block;margin:-.5px;backface-visibility:hidden;will-change:transform}
+#mzWarp canvas{position:absolute;inset:0;width:100%;height:100%}
+#mzWarp img{position:absolute;left:50%;top:50%;width:150px;margin:-44px 0 0 -75px}
+[data-view=about] .split{grid-template-columns:1fr}

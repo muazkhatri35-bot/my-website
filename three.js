@@ -93,6 +93,7 @@ let mx=0,my=0,BW=0,BH=0;
 function drawBg(t){
   if(BW!==innerWidth||BH!==innerHeight){BW=innerWidth;BH=innerHeight;bg.width=BW*dpr();bg.height=BH*dpr();bx.setTransform(dpr(),0,0,dpr(),0,0)}
   bx.clearRect(0,0,BW,BH);
+  if($('[data-view=about]:not([hidden])'))return;
   for(const f of floats){
     const span=BH+200,y=(((f.y*BH-scrollY*f.d*.45+100)%span)+span)%span-100+Math.sin(t*.7+f.a)*14,x=f.x*BW+mx*40*f.d;
     const a=f.a+t*.4*f.d+scrollY*.002,b=f.b+t*.55*f.d,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);

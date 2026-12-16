@@ -807,11 +807,11 @@ details.q p{animation:unfold .55s cubic-bezier(.2,.8,.2,1) both;transform-origin
 <p class="lede">Hello, I’m Muaz Khatri, an 18-year-old digital marketing professional and a first-year college student.</p>
 <p class="lede" style="font-size:.95rem">I work in digital marketing while continuing my studies. This lets me keep learning in the classroom and through hands-on work at the same time. MMK Digital reflects my interest in helping businesses build a clear and meaningful presence online.</p>
 <div class="row"><a class="btn go-arrow" href="#services">Our services</a><a class="btn ghost" href="#insights">Read my insights</a></div></div>
-<div class="scene morph" data-scene="morph"><canvas role="img" aria-label="Glowing particles that change shape from MMK to a rocket path, a target and a growth chart"></canvas><div class="pill">Tap to change shape</div></div></section>
+<figure class="mz-me"><img src="/muaz.webp" width="632" height="906" alt="Muaz Khatri"></figure></section>
 <section class="split"><div><h2>Our mission and vision</h2><div class="grid">
 <div class="card"><span class="ic" data-ic="rocket"></span><h3>Our mission</h3><p>To help businesses build a clear and meaningful presence online.</p></div>
 <div class="card"><span class="ic" data-ic="eye"></span><h3>Our vision</h3><p>To grow into an agency that businesses trust for honest, measurable digital marketing.</p></div></div></div>
-<div class="scene target" data-scene="target" aria-hidden="true"></div></section>
+</section>
 <section><h2>Why choose MMK Digital?</h2><ul class="why">
 <li><span><b>Always learning</b>Digital platforms change often. I stay curious and keep building my knowledge.</span></li>
 <li><span><b>Clear communication</b>You should understand what is being done for your business and why.</span></li>
@@ -1294,6 +1294,7 @@ function route(){
   const w=$('#wipe');w.classList.remove('run');void w.offsetWidth;w.classList.add('run');
   scrollTo({top:0,behavior:'instant'});
 }
+window.mzNav={route,pathFor};
 addEventListener('hashchange',route);addEventListener('popstate',route);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.classList.contains('skip')||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
   const h=a.getAttribute('href');let p=null;if(h&&h.length>1&&h[0]==='#')p=pathFor(h);else if(h&&h[0]==='/'&&h[1]!=='/')p=h;
@@ -1729,5 +1730,5 @@ connect().catch(()=>{postsState='error';renderList()});
 })();
 </script>
 
-<script src="/theme.js" defer></script><script src="/three.js" defer></script>
+<script src="/theme.js" defer></script><script src="/three.js" defer></script><script src="/transition.js" defer></script>
 </body></html>

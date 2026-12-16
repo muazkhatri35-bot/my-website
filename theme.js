@@ -26,7 +26,7 @@ if(ticker){
 const svc=$('#homeSvc');if(svc)svc.closest('section').classList.add('mz-white');
 
 /* letter-by-letter reveal (same words, split into letters) */
-const types=calm?[]:[...$$('[data-view=about] .mx .lede'),...$$('[data-view=home] .mx .lede')].filter(p=>!p.children.length).map(p=>{
+const types=calm?[]:$$('[data-view=home] .mx .lede').filter(p=>!p.children.length).map(p=>{
   const text=p.textContent,chars=[];p.dataset.sp='1';p.textContent='';p.classList.add('mz-type');p.setAttribute('aria-label',text);
   text.split(/(\s+)/).forEach(w=>{
     if(!w.trim()){p.append(w);return}
