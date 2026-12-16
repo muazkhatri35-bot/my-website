@@ -129,3 +129,16 @@ input:focus,select:focus,textarea:focus{border-color:#e02fc4;box-shadow:0 0 0 3p
 .ticker span{font-family:var(--f);font-style:normal;text-transform:uppercase;font-weight:600;color:#D7E2EA}
 footer{background:#0C0C0C}
 .brand span{color:#D7E2EA}
+
+/* ---------- all wording in pure white ---------- */
+:root{--white:#fff;--text:#fff;--silver:#fff;--gold2:#fff}
+body,body *,body *::before,body *::after,::placeholder{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:none!important}
+.ch,.gold .ch,.mz-grad,.glance small,.meta,.tl small,.case h4,.brand span{background:none!important}
+.proc>div:before{background:none}
+.mz-type span{opacity:1!important}
+.glance span,.chan small,.note{opacity:1}
+/* services section: dark, so white wording stays readable */
+.view>section.mz-white{background:#131314;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.mz-white h2,.mz-white h2 .ch{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.mz-white .card{border-top:1px solid var(--hair)!important}
+.mz-white .card p{opacity:1}
