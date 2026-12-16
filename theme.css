@@ -167,3 +167,5 @@ body,body *,body *::before,body *::after,::placeholder{color:#fff!important;-web
 /* illustration carries its own light */
 .mz-me:before{display:none}
 .mz-me img{filter:none}
+/* empty space beside the About heading; none needed on phones */
+@media(max-width:820px){.mz-me{display:none}}
