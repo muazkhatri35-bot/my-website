@@ -147,7 +147,7 @@ function miniPage(title,original){
     el('p',{text:info?info.d:original}),
     info?el('h3',{text:'What this means for you'}):null,info?list(info.p):null,
     el('h3',{text:'Why work with me'}),list(WHY),
-    el('div',{class:'mz-actions'},el('button',{type:'button',class:'btn',text:'Message Muaz',onclick:()=>sender(title)}),el('button',{type:'button',class:'btn ghost',text:'Ask the AI assistant',onclick:()=>chat(`Tell me more about "${title}"`)})),
+    el('div',{class:'mz-actions'},el('button',{type:'button',class:'btn',text:'Message Muaz',onclick:()=>sender(title)}),el('button',{type:'button',class:'btn ghost',text:'Ask Zaaz',onclick:()=>chat(`Tell me more about "${title}"`)})),
     el('h3',{text:'Was this clear? Rate it'}),stars,note,rate,out);
 }
 function mark(){
@@ -179,16 +179,24 @@ async function chat(first){
   const ask=async q=>{
     q=q.trim();if(!q||busy)return;busy=true;send.disabled=true;input.value='';
     add('me',q);history.push({role:'user',content:q});
-    const wait=add('bot mz-typing','Thinking…');let answer='';
-    try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-6)})});if(r.ok)answer=(await r.json()).answer||''}catch(_){}
+    const wait=add('bot mz-typing','Zaaz is typing…');let answer='';
+    try{
+      const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-6)})});
+      if(r.ok&&r.body){
+        /* the reply is streamed: show each piece as soon as it arrives */
+        const rd=r.body.getReader(),dec=new TextDecoder();
+        for(;;){const {done,value}=await rd.read();if(done)break;answer+=dec.decode(value,{stream:true});wait.classList.remove('mz-typing');wait.textContent=answer;log.scrollTop=log.scrollHeight}
+        answer=answer.trim();
+      }
+    }catch(_){}
     if(!answer)answer=fromFaq(q);
     history.push({role:'assistant',content:answer});wait.classList.remove('mz-typing');wait.textContent=answer;log.scrollTop=log.scrollHeight;busy=false;send.disabled=false;
   };
   const form=el('form',{class:'mz-ask',onsubmit:e=>{e.preventDefault();ask(input.value)}},input,send);
-  const chips=el('div',{class:'mz-chips'},...['Why should I join you?','Which service do I need?','How do we start?','Kya aap meri shop ke liye help kar sakte ho?'].map(q=>el('button',{type:'button',text:q,onclick:()=>ask(q)})));
-  sheet('mzChat','Ask the AI assistant',el('small',{text:'AI assistant · answers can be wrong'}),el('h2',{text:'Curious? Ask me anything'}),log,chips,form,
+  const chips=el('div',{class:'mz-chips'},...['Which service do I need?','How do I book a service?','How do we start?','Kya aap meri shop ke liye help kar sakte ho?'].map(q=>el('button',{type:'button',text:q,onclick:()=>ask(q)})));
+  sheet('mzChat','Ask Zaaz',el('small',{text:'Zaaz · AI assistant · answers can be wrong'}),el('h2',{text:'Curious? Ask Zaaz anything'}),log,chips,form,
     el('button',{type:'button',class:'mz-link',text:'Talk to Muaz directly →',onclick:()=>sender('',history.filter(m=>m.role==='user').slice(-1)[0]?.content||'')}));
-  add('bot','Hi! I am the MMK Digital AI assistant. What would you like to grow: your visitors, enquiries or sales?');
+  add('bot','Hi! I am Zaaz, the MMK Digital AI assistant. Ask me anything about our services, booking or how this website works. What would you like to grow: your visitors, enquiries or sales?');
   history.slice(-6).forEach(m=>add(m.role==='user'?'me':'bot',m.content));
   if(typeof first==='string')ask(first);else input.focus({preventScroll:true});
 }
