@@ -230,7 +230,7 @@ footer{padding-bottom:80px}
 [data-view=about] .hero>div{max-width:760px}
 .mz-scroll{position:relative;margin:0 0 8px}
 .mz-scroll.mz-live{height:270svh}
-.mz-stage{--nx:0px;--ps:1;position:relative;isolation:isolate;overflow:hidden;border-radius:28px;height:calc(100svh - 112px);min-height:440px;background:#8a8d91}
+.mz-stage{--nx:0px;--ps:1;position:relative;isolation:isolate;overflow:hidden;border-radius:28px;height:calc(100svh - 112px);min-height:440px;background:#7f9a82}
 .mz-scroll.mz-live .mz-stage{position:sticky;top:92px}
 .mz-name{position:absolute;left:0;top:46%;z-index:1;white-space:nowrap;pointer-events:none;will-change:transform;font-family:var(--f);font-weight:400;line-height:.85;letter-spacing:-.02em;font-size:clamp(5rem,21vw,24rem);color:#fff!important;-webkit-text-fill-color:#fff!important;transform:translate3d(var(--nx),-50%,0);animation:mzNameIn 1s .15s both}
 .mz-scroll:not(.mz-live) .mz-name{left:50%;transform:translate(-50%,-50%)}
