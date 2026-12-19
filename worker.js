@@ -65,6 +65,9 @@ General digital marketing questions are welcome; answer briefly and connect them
 WEBSITE KNOWLEDGE:
 ${KNOWLEDGE}`;
 
+// Added when the visitor is talking: the reply is read aloud, so it must sound natural when spoken.
+const VOICE_NOTE = (lang) => `\n\nThe visitor is TALKING to you and your reply will be read aloud by a voice. Answer in at most 3 short, natural spoken sentences. No lists, no symbols, no links, no emojis. Say phone numbers digit by digit.` + (lang === "hi" ? ` Reply in Hindi written in Devanagari script so the voice pronounces it correctly.` : ` Reply in English.`);
+
 const json = (data, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
 
 // Workers AI streams server-sent events. Models use slightly different shapes, so read both.
@@ -131,11 +134,11 @@ function toTextStream(sse) {
 const sleep = (ms) => new Promise((r) => setTimeout(() => r({ timeout: true }), ms));
 
 // Tries each model in turn and returns a stream once the first words have arrived.
-async function streamAnswer(env, messages) {
+async function streamAnswer(env, messages, voice = false, lang = "en") {
   for (const m of MODELS) {
     try {
       const sse = await env.AI.run(m.id, {
-        messages: [{ role: "system", content: SYSTEM }, ...messages],
+        messages: [{ role: "system", content: SYSTEM + (voice ? VOICE_NOTE(lang) : "") }, ...messages],
         max_tokens: 300,
         temperature: 0.4,
         stream: true,
@@ -201,7 +204,7 @@ export default {
       .slice(-6)
       .map((m) => ({ role: m.role, content: m.content.slice(0, 900) }));
     if (!messages.length || messages[messages.length - 1].role !== "user") return json({ error: "no question" }, 400);
-    const stream = await streamAnswer(env, messages);
+    const stream = await streamAnswer(env, messages, body?.voice === true, body?.lang === "hi" ? "hi" : "en");
     if (!stream) return json({ error: "unavailable" }, 503);
     return new Response(stream, {
       headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" },

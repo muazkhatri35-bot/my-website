@@ -16,7 +16,8 @@ async function mail(subject,fields){
 
 /* ---------- popup shell ---------- */
 let box=null,back=null;
-function close(){if(!box)return;box.remove();box=null;document.documentElement.classList.remove('mz-lock');if(back&&back.isConnected)back.focus({preventScroll:true})}
+let onClose=null;
+function close(){if(onClose){const f=onClose;onClose=null;try{f()}catch(_){}}if(!box)return;box.remove();box=null;document.documentElement.classList.remove('mz-lock');if(back&&back.isConnected)back.focus({preventScroll:true})}
 function sheet(id,label,...kids){
   const keep=box?back:document.activeElement;close();back=keep;
   const panel=el('div',{class:'mz-panel',role:'dialog','aria-modal':'true','aria-label':label,tabindex:'-1'},el('button',{type:'button',class:'mz-x','aria-label':'Close',text:'×',onclick:close}),...kids);
@@ -175,13 +176,13 @@ async function chat(first){
   const add=(who,text)=>{const m=el('div',{class:'mz-msg '+who,text});log.append(m);log.scrollTop=log.scrollHeight;return m};
   const input=el('input',{maxlength:'500',placeholder:'Type your question…','aria-label':'Your question'});
   const send=el('button',{class:'btn sm',text:'Ask'});
-  let busy=false;
+  let busy=false,voiceOn=false,listening=false,rec=null,idle=0,lang=store.get('mzLang')||'en-IN';
   const ask=async q=>{
     q=q.trim();if(!q||busy)return;busy=true;send.disabled=true;input.value='';
     add('me',q);history.push({role:'user',content:q});
     const wait=add('bot mz-typing','Zaaz is typing…');let answer='';
     try{
-      const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-6)})});
+      const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-6),voice:voiceOn,lang:lang.slice(0,2)})});
       if(r.ok&&r.body){
         /* the reply is streamed: show each piece as soon as it arrives */
         const rd=r.body.getReader(),dec=new TextDecoder();
@@ -191,11 +192,68 @@ async function chat(first){
     }catch(_){}
     if(!answer)answer=fromFaq(q);
     history.push({role:'assistant',content:answer});wait.classList.remove('mz-typing');wait.textContent=answer;log.scrollTop=log.scrollHeight;busy=false;send.disabled=false;
+    if(voiceOn){status.textContent='Zaaz is speaking…';await say(answer);if(voiceOn)listen()}
   };
-  const form=el('form',{class:'mz-ask',onsubmit:e=>{e.preventDefault();ask(input.value)}},input,send);
+
+  /* ---------- voice: speak to Zaaz and hear it answer ---------- */
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,TTS='speechSynthesis'in window;
+  const status=el('p',{class:'mz-status mz-voice-status',role:'status','aria-live':'polite'});
+  const mic=el('button',{type:'button',class:'btn sm mz-mic','aria-label':'Talk to Zaaz with your voice','aria-pressed':'false',title:'Talk to Zaaz',text:'🎤'});
+  const langSel=el('select',{class:'mz-lang','aria-label':'Voice language'},el('option',{value:'en-IN',text:'English'}),el('option',{value:'hi-IN',text:'हिन्दी'}));
+  langSel.value=lang;
+  langSel.onchange=()=>{lang=langSel.value;store.set('mzLang',lang);if(voiceOn){stopSpeak();stopListen();listen()}};
+  const stopSpeak=()=>{if(TTS)speechSynthesis.cancel()};
+  const stopListen=()=>{listening=false;try{rec&&rec.abort()}catch(_){}rec=null;mic.classList.remove('on')};
+  const voiceOff=msg=>{voiceOn=false;stopSpeak();stopListen();mic.classList.remove('on');mic.setAttribute('aria-pressed','false');mic.textContent='🎤';status.textContent=msg||''};
+  const pickVoice=()=>{const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace('_','-')===lang)||vs.find(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2)))||null};
+  const say=text=>new Promise(res=>{
+    if(!TTS||!voiceOn)return res();
+    stopSpeak();
+    /* read phone numbers digit by digit, drop links and symbols */
+    const clean=text.replace(/https?:\/\/\S+/g,'').replace(/\b(\d{10})\b/g,m=>m.split('').join(' ')).replace(/[*_#`]/g,'').trim();
+    const u=new SpeechSynthesisUtterance(clean);u.lang=lang;const v=pickVoice();if(v)u.voice=v;u.rate=1;u.pitch=1;
+    u.onend=u.onerror=()=>res();speechSynthesis.speak(u);
+  });
+  function listen(){
+    if(!voiceOn||busy||listening)return;
+    let heard='',finalText='';
+    try{rec=new SR()}catch(_){voiceOff('Voice is not available here. You can still type your question.');return}
+    rec.lang=lang;rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+    rec.onstart=()=>{listening=true;mic.classList.add('on');status.textContent='Listening… speak now';input.value=''};
+    rec.onresult=e=>{
+      heard=[...e.results].map(r=>r[0].transcript).join('').trim();input.value=heard;
+      if(e.results[e.results.length-1].isFinal)finalText=heard;
+    };
+    rec.onerror=e=>{
+      if(e.error==='not-allowed'||e.error==='service-not-allowed')voiceOff('The microphone is blocked. Allow microphone access for this site, or type your question.');
+      else if(e.error==='audio-capture')voiceOff('No microphone was found. You can still type your question.');
+      else if(e.error==='network')voiceOff('Voice needs an internet connection. You can still type your question.');
+    };
+    rec.onend=()=>{
+      listening=false;mic.classList.remove('on');rec=null;
+      if(!voiceOn)return;
+      const q=(finalText||heard).trim();
+      if(q){idle=0;input.value='';ask(q)}
+      else if(++idle>=2)voiceOff('I did not hear anything, so I stopped. Tap the mic to talk again.');
+      else listen();
+    };
+    try{rec.start()}catch(_){rec=null;listening=false}
+  }
+  mic.onclick=async()=>{
+    if(voiceOn){voiceOff('Voice conversation ended.');return}
+    if(!SR){status.textContent='Talking needs Chrome, Edge or Safari. You can still type your question.';return}
+    voiceOn=true;idle=0;mic.classList.add('on');mic.setAttribute('aria-pressed','true');mic.textContent='⏹';
+    if(busy)return;
+    /* the greeting plays from this tap, which phones require before any speech */
+    status.textContent='Zaaz is speaking…';
+    await say(lang==='hi-IN'?'नमस्ते, मैं ज़ाज़ हूँ। बोलिए, मैं सुन रहा हूँ।':'Hi, I am Zaaz. Go ahead, I am listening.');
+    if(voiceOn)listen();
+  };
+  const form=el('form',{class:'mz-ask',onsubmit:e=>{e.preventDefault();if(voiceOn)voiceOff();ask(input.value)}},input,mic,send);
   const chips=el('div',{class:'mz-chips'},...['Which service do I need?','How do I book a service?','How do we start?','Kya aap meri shop ke liye help kar sakte ho?'].map(q=>el('button',{type:'button',text:q,onclick:()=>ask(q)})));
-  sheet('mzChat','Ask Zaaz',el('small',{text:'Zaaz · AI assistant · answers can be wrong'}),el('h2',{text:'Curious? Ask Zaaz anything'}),log,chips,form,
+  sheet('mzChat','Ask Zaaz',el('small',{text:'Zaaz · AI assistant · tap 🎤 to talk · answers can be wrong'}),el('h2',{text:'Curious? Ask Zaaz anything'}),log,chips,form,el('div',{class:'mz-voicebar'},status,langSel),
     el('button',{type:'button',class:'mz-link',text:'Talk to Muaz directly →',onclick:()=>sender('',history.filter(m=>m.role==='user').slice(-1)[0]?.content||'')}));
+  onClose=()=>voiceOff();
   add('bot','Hi! I am Zaaz, the MMK Digital AI assistant. Ask me anything about our services, booking or how this website works. What would you like to grow: your visitors, enquiries or sales?');
   history.slice(-6).forEach(m=>add(m.role==='user'?'me':'bot',m.content));
   if(typeof first==='string')ask(first);else input.focus({preventScroll:true});
