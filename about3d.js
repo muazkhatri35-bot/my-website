@@ -25,7 +25,7 @@ function frame(){
   /* name starts just entering from the right edge and ends just leaving past the left edge */
   const x0=sw*.88,x1=-tw+sw*.12;
   stage.style.setProperty('--nx',(x0+(x1-x0)*cur).toFixed(1)+'px');
-  stage.style.setProperty('--ps',(1+.07*cur).toFixed(4));
+  stage.style.setProperty('--ps',(1+.18*cur).toFixed(4));
   if(cur!==t)raf=requestAnimationFrame(frame);
 }
 const kick=()=>{if(visible&&!raf)raf=requestAnimationFrame(frame)};
