@@ -225,22 +225,26 @@ footer{padding-bottom:80px}
 @keyframes mzPulse{0%,100%{box-shadow:0 0 0 0 rgba(182,0,168,.55)}50%{box-shadow:0 0 0 12px rgba(182,0,168,0)}}
 @media(prefers-reduced-motion:reduce){.mz-mic.on{animation:none}}
 
-/* ---------- About: name behind the photo, moving with depth ---------- */
+/* ---------- About: pinned stage, name travels right to left behind the photo ---------- */
 [data-view=about] .hero{grid-template-columns:1fr;min-height:0;padding-top:48px;text-align:left}
 [data-view=about] .hero>div{max-width:760px}
-.mz-stage{--px:0;--py:0;--sp:0;--sw:0;position:relative;isolation:isolate;overflow:hidden;perspective:1100px;border-radius:28px;height:clamp(460px,86svh,800px);background:#8a8d91;margin:0 0 8px}
-.mz-layer{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.2em;white-space:nowrap;pointer-events:none;will-change:transform;font-family:var(--f);font-weight:400;line-height:.85;letter-spacing:-.02em;font-size:clamp(3.5rem,11vw,12rem)}
-.mz-layer i{font-style:normal;font-weight:300}
-.mz-name{z-index:1;color:#fff!important;-webkit-text-fill-color:#fff!important;transform:translate3d(calc(var(--sp)*-9vw + var(--px)*-2vw),calc(var(--py)*-1.2%),-120px) rotateY(calc(var(--px)*7deg + var(--sw)*2deg)) rotateX(calc(var(--py)*-4deg)) scale(1.06)}
-.mz-cut{z-index:2}
-.mz-cut img{position:absolute;top:22%;left:50%;height:112%;width:auto;max-width:none;transform:translateX(-50%)}
+.mz-scroll{position:relative;margin:0 0 8px}
+.mz-scroll.mz-live{height:270svh}
+.mz-stage{--nx:0px;--ps:1;position:relative;isolation:isolate;overflow:hidden;border-radius:28px;height:calc(100svh - 112px);min-height:440px;background:#8a8d91}
+.mz-scroll.mz-live .mz-stage{position:sticky;top:92px}
+.mz-name{position:absolute;left:0;top:46%;z-index:1;white-space:nowrap;pointer-events:none;will-change:transform;font-family:var(--f);font-weight:400;line-height:.85;letter-spacing:-.02em;font-size:clamp(5rem,21vw,24rem);color:#fff!important;-webkit-text-fill-color:#fff!important;transform:translate3d(var(--nx),-50%,0);animation:mzNameIn 1s .15s both}
+.mz-scroll:not(.mz-live) .mz-name{left:50%;transform:translate(-50%,-50%)}
+.mz-cut{position:absolute;inset:0;z-index:2;pointer-events:none}
+.mz-cut img{position:absolute;bottom:0;left:50%;height:82%;width:auto;max-width:none;transform:translateX(-50%) scale(var(--ps));transform-origin:50% 100%;will-change:transform;animation:mzRise 1.1s cubic-bezier(.2,.7,.2,1) both}
 .mz-corner{position:absolute;top:22px;z-index:4;font-size:.8rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9)}
 .mz-tl{left:26px}.mz-tr{right:26px}
 .mz-tag{position:absolute;left:26px;bottom:22px;z-index:4;font-weight:700;font-size:clamp(1.3rem,2.6vw,2rem);color:#fff}
+@keyframes mzNameIn{from{opacity:0}to{opacity:1}}
+@keyframes mzRise{from{opacity:0;transform:translateX(-50%) translateY(7%) scale(var(--ps))}to{opacity:1;transform:translateX(-50%) translateY(0) scale(var(--ps))}}
 @media(max-width:700px){
- .mz-stage{height:clamp(480px,78svh,640px);border-radius:22px}
- .mz-layer{flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding-top:12%;font-size:26vw;line-height:.85}
- .mz-layer i{display:none}
- .mz-cut img{top:26%;height:112%}
+ .mz-stage{border-radius:22px;height:calc(100svh - 100px)}
+ .mz-scroll.mz-live .mz-stage{top:80px}
+ .mz-name{font-size:38vw;top:44%}
  .mz-corner{top:16px;font-size:.7rem}.mz-tl{left:18px}.mz-tr{right:18px}.mz-tag{left:18px;bottom:16px}
 }
+@media(prefers-reduced-motion:reduce){.mz-name,.mz-cut img{animation:none}}
