@@ -24,6 +24,7 @@ function paint(){
     const leave=scrollY<4?1:ease(clamp((y+h-40)/(H*.22)));
     const i=1-enter,o=1-leave,s=n.style;
     s.setProperty('--sx',(i*62-o*48).toFixed(1)+'deg');
+    s.setProperty('--zs',(1-i*.16-o*.1).toFixed(3));
     s.setProperty('--sr',(side*i*38).toFixed(1)+'deg');
     s.setProperty('--sz',(-i*320-o*220).toFixed(0)+'px');
     s.setProperty('--px',(side*i*90).toFixed(0)+'px');

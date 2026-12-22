@@ -5,7 +5,8 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
 const TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a),dpr=()=>Math.min(devicePixelRatio||1,2);
 const N=innerWidth<700?650:1100;
-const COL=['#D7E2EA','#B600A8','#8f3fd6','#e8681c'];
+const COLB=['#D7E2EA','#B600A8','#8f3fd6','#e8681c'],tn=(h,a)=>window.mzTheme?mzTheme.tone(h,a):h;
+let COL=COLB.map(c=>tn(c));addEventListener('mz-theme',()=>{COL=COLB.map(c=>tn(c))});
 
 /* ---------- shapes: point i of n, roughly inside a unit sphere ---------- */
 const SHAPES={
@@ -44,7 +45,7 @@ function drawObject(o,t,dt){
   const yaw=o.yaw+o.tx*.6,pit=o.pitch+o.ty*.35,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
   const R=Math.min(w,h)*.34,cx=w/2,cyy=h/2;
   const proj=(x,y,z)=>{const X=x*cy+z*sy,Z0=z*cy-x*sy,Y=y*cp-Z0*sp,Z=y*sp+Z0*cp,k=3.2/(3.2+Z);return[cx+X*R*k,cyy+Y*R*k,Z,k]};
-  const glow=g.createRadialGradient(cx,cyy,0,cx,cyy,R*1.5);glow.addColorStop(0,'rgba(182,0,168,.22)');glow.addColorStop(1,'rgba(182,0,168,0)');
+  const glow=g.createRadialGradient(cx,cyy,0,cx,cyy,R*1.5);glow.addColorStop(0,tn('#b600a8',.22));glow.addColorStop(1,tn('#b600a8',0));
   g.fillStyle=glow;g.fillRect(0,0,w,h);
   g.globalCompositeOperation='lighter';
   const ease=calm?1:Math.min(1,dt*3.2);
@@ -69,7 +70,7 @@ function drawObject(o,t,dt){
   .sort((a,b)=>b.z-a.z).forEach(l=>{
     const fs=Math.max(9,w*.024)*l.k;g.font=`600 ${fs}px Kanit, sans-serif`;
     const bw=g.measureText(l.n).width+fs*1.6,bh=fs*2,x=Math.max(bw/2,Math.min(w-bw/2,l.x));
-    g.globalAlpha=Math.max(.25,Math.min(1,.7-l.z*.4));g.fillStyle='#17131c';g.strokeStyle='#D7E2EA';g.lineWidth=1;
+    g.globalAlpha=Math.max(.25,Math.min(1,.7-l.z*.4));g.fillStyle=tn('#17131c');g.strokeStyle='#D7E2EA';g.lineWidth=1;
     g.beginPath();if(g.roundRect)g.roundRect(x-bw/2,l.y-bh/2,bw,bh,bh/2);else g.rect(x-bw/2,l.y-bh/2,bw,bh);g.fill();g.stroke();
     g.fillStyle='#fff';g.fillText(l.n,x,l.y+1);
   });
