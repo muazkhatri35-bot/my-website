@@ -7,7 +7,8 @@ const grid=document.createElement('div');grid.className='tiles';
 const cv=document.createElement('canvas'),g=cv.getContext('2d');
 const logo=new Image();logo.src='/logo-mark.png';logo.alt='';
 box.append(grid,cv,logo);document.body.append(box);
-const COLS=['#18011F','#4a0663','#B600A8','#7621B0','#2a0a3d','#BE4C00','#0C0C0C','#12031a'];
+const tn=(h,a)=>window.mzTheme?mzTheme.tone(h,a):h,COLB=['#18011F','#4a0663','#B600A8','#7621B0','#2a0a3d','#BE4C00','#0C0C0C','#12031a'];
+let COLS=COLB.map(c=>tn(c));addEventListener('mz-theme',()=>{COLS=COLB.map(c=>tn(c));if(typeof build==='function')build()});
 let busy=false,tiles=[],C=0,R=0;
 function build(){
   C=innerWidth<700?4:8;R=innerWidth<700?8:5;
@@ -30,13 +31,13 @@ const reveal=()=>Promise.all(tiles.map((n,i)=>run(n,[
 /* hyperspace streaks and rings */
 function warp(ms){
   const w=innerWidth,h=innerHeight;cv.width=w;cv.height=h;
-  const stars=Array.from({length:w<700?90:200},(_,i)=>({a:Math.random()*6.283,r:Math.random(),c:['#fff','#e02fc4','#8f3fd6','#ff8a2a'][i%4]}));
+  const stars=Array.from({length:w<700?90:200},(_,i)=>({a:Math.random()*6.283,r:Math.random(),c:['#fff',tn('#e02fc4'),tn('#8f3fd6'),tn('#ff8a2a')][i%4]}));
   const t0=performance.now(),M=Math.hypot(w,h)/2;
   (function f(now){
     const p=Math.min(1,(now-t0)/ms);g.clearRect(0,0,w,h);g.save();g.translate(w/2,h/2);g.globalAlpha=Math.sin(p*Math.PI);
     for(const s of stars){const d=((s.r+p*1.8)%1)**2,a=s.a+p*1.2,len=.02+d*.25;g.strokeStyle=s.c;g.lineWidth=1+d*3;
       g.beginPath();g.moveTo(Math.cos(a)*d*M,Math.sin(a)*d*M);g.lineTo(Math.cos(a)*(d+len)*M,Math.sin(a)*(d+len)*M);g.stroke()}
-    for(let k=0;k<3;k++){const q=(p*1.6+k/3)%1;g.strokeStyle=['#e02fc4','#8f3fd6','#ff8a2a'][k];g.lineWidth=6*(1-q);g.beginPath();g.arc(0,0,q*q*M,0,6.283);g.stroke()}
+    for(let k=0;k<3;k++){const q=(p*1.6+k/3)%1;g.strokeStyle=[tn('#e02fc4'),tn('#8f3fd6'),tn('#ff8a2a')][k];g.lineWidth=6*(1-q);g.beginPath();g.arc(0,0,q*q*M,0,6.283);g.stroke()}
     g.restore();if(p<1)requestAnimationFrame(f);else g.clearRect(0,0,w,h);
   })(t0);
 }
